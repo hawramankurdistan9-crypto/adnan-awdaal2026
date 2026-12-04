@@ -5,202 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>عەدنان عەوداڵ | کۆکراوەی ئەدەبی</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Tahoma, Arial, sans-serif;
-    }
-
-    body {
-      background: #f4f6f3;
-      color: #1e2923;
-      line-height: 1.7;
-      padding: 16px;
-    }
-
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    header.site-header {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-      text-align: center;
-      border: 1px solid #e2e8e4;
-    }
-
-    header.site-header h1 {
-      font-size: 24px;
-      color: #14532d;
-      margin-bottom: 6px;
-    }
-
-    header.site-header p {
-      font-size: 14px;
-      color: #475569;
-    }
-
-    .card {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
-      border: 1px solid #e2e8e4;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 15px;
-      margin-bottom: 10px;
-      outline: none;
-    }
-
-    .search-box:focus {
-      border-color: #15803d;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-primary {
-      background: #15803d;
-      color: #ffffff;
-      width: 100%;
-    }
-
-    .btn-primary:hover {
-      background: #166534;
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-
-    .btn-danger {
-      background: #dc2626;
-      color: #ffffff;
-      padding: 6px 12px;
-      font-size: 12px;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .filter-btn {
-      background: #f1f5f9;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 14px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .filter-btn.active {
-      background: #15803d;
-      color: #ffffff;
-      border-color: #15803d;
-    }
-
-    .item-card {
-      background: #f8faf9;
-      border: 1px solid #e2e8e4;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .item-title {
-      font-size: 18px;
-      font-weight: bold;
-      color: #14532d;
-      margin-bottom: 4px;
-    }
-
-    .item-cat {
-      display: inline-block;
-      font-size: 12px;
-      background: #dcfce7;
-      color: #166534;
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      font-weight: bold;
-    }
-
-    .item-body {
-      white-space: pre-line;
-      font-size: 15px;
-      color: #1e293b;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .gallery-card {
-      background: #f8faf9;
-      border: 1px solid #e2e8e4;
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .gallery-card img {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .input-field, .textarea-field, .select-field {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 14px;
-      margin-bottom: 10px;
-      background: #ffffff;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    footer {
-      text-align: center;
-      color: #64748b;
-      font-size: 13px;
-      margin-top: 20px;
-      padding-bottom: 20px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body { background: #f4f6f3; color: #1e2923; line-height: 1.7; padding: 16px; }
+    .container { max-width: 820px; margin: 0 auto; }
+    header.site-header { background: #fff; border-radius: 18px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); text-align: center; border: 1px solid #e2e8e4; }
+    header.site-header h1 { font-size: 24px; color: #14532d; margin-bottom: 6px; }
+    header.site-header p { font-size: 14px; color: #475569; }
+    .card { background: #fff; border-radius: 18px; padding: 18px; margin-bottom: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); border: 1px solid #e2e8e4; }
+    .search-box { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 15px; margin-bottom: 10px; outline: none; }
+    .search-box:focus { border-color: #15803d; }
+    .btn { border: none; border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: bold; cursor: pointer; }
+    .btn-primary { background: #15803d; color: #fff; width: 100%; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-danger { background: #dc2626; color: #fff; padding: 6px 12px; font-size: 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .filter-btn { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-weight: bold; }
+    .filter-btn.active { background: #15803d; color: #fff; border-color: #15803d; }
+    .item-card { background: #f8faf9; border: 1px solid #e2e8e4; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+    .item-title { font-size: 18px; font-weight: bold; color: #14532d; margin-bottom: 4px; }
+    .item-cat { display: inline-block; font-size: 12px; background: #dcfce7; color: #166534; padding: 2px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: bold; }
+    .item-body { white-space: pre-line; font-size: 15px; color: #1e293b; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+    .gallery-card { background: #f8faf9; border: 1px solid #e2e8e4; border-radius: 12px; padding: 10px; text-align: center; }
+    .gallery-card img { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 8px; }
+    .input-field, .textarea-field, .select-field { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin-bottom: 10px; background: #fff; }
+    .hidden { display: none; }
+    footer { text-align: center; color: #64748b; font-size: 13px; margin-top: 20px; padding-bottom: 20px; }
   </style>
 </head>
 <body>
@@ -211,34 +41,23 @@
     </header>
 
     <div class="card">
-      <input
-        type="text"
-        id="searchInput"
-        class="search-box"
-        placeholder="گەڕان بەدوای هۆنراوە، وتە یان وشەیەکدا..."
-        oninput="renderItems()"
-      />
-
+      <input type="text" id="searchInput" class="search-box" placeholder="گەڕان بەدوای هۆنراوە، وتە یان وشەیەکدا..." oninput="renderItems()" />
       <div class="filters">
-        <button class="filter-btn active" data-cat="هەموو" onclick="setCategory('هەموو', this)">هەموو</button>
-        <button class="filter-btn" data-cat="هۆنراوە" onclick="setCategory('هۆنراوە', this)">هۆنراوە</button>
-        <button class="filter-btn" data-cat="وتە" onclick="setCategory('وتە', this)">وتە</button>
-        <button class="filter-btn" data-cat="یادگاری" onclick="setCategory('یادگاری', this)">یادگاری</button>
+        <button type="button" class="filter-btn active" onclick="setCategory('هەموو', this)">هەموو</button>
+        <button type="button" class="filter-btn" onclick="setCategory('هۆنراوە', this)">هۆنراوە</button>
+        <button type="button" class="filter-btn" onclick="setCategory('وتە', this)">وتە</button>
+        <button type="button" class="filter-btn" onclick="setCategory('یادگاری', this)">یادگاری</button>
       </div>
     </div>
 
     <div id="itemsList"></div>
 
-    <!-- گەلەری وێنەکان -->
     <div class="card">
       <h2 style="font-size: 19px; color: #14532d; margin-bottom: 6px;">گەلەری وێنەکان</h2>
-      <p style="font-size: 13px; color: #64748b; margin-bottom: 10px;">
-        وێنەکان بە ناوی ئینگلیزی و بێ بۆشایی لە GitHub بار بکرێن تا بۆ هەمووان دەربکەون.
-      </p>
+      <p style="font-size: 13px; color: #64748b; margin-bottom: 10px;">وێنەکان بە ناوی ئینگلیزی و بێ بۆشایی لە GitHub بار بکرێن تا بۆ هەمووان دەربکەون.</p>
       <div id="galleryGrid" class="gallery-grid"></div>
     </div>
 
-    <!-- بەشی ناردنی پێشنیار -->
     <div class="card">
       <h2 style="font-size: 19px; color: #14532d; margin-bottom: 10px;">ناردنی پێشنیار</h2>
       <form id="suggestionForm" onsubmit="submitSuggestion(event)">
@@ -255,7 +74,6 @@
       <p id="sugStatus" style="margin-top: 8px; font-size: 13px; font-weight: bold; color: #15803d;"></p>
     </div>
 
-    <!-- بەشی ئەدمین -->
     <div class="card">
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <h2 style="font-size: 19px; color: #14532d;">بەشی ئەدمین</h2>
@@ -283,17 +101,15 @@
           </form>
 
           <hr style="margin: 18px 0; border: none; border-top: 1px solid #e2e8e4;" />
-
           <h3 style="font-size: 16px; color: #14532d; margin-bottom: 8px;">پێشنیارە تۆمارکراوەکانی ئەم وێبگەڕە</h3>
           <div id="suggestionsList"></div>
         </div>
       </div>
     </div>
 
-    <footer>
-      کۆکراوەی ئەدەبی عەدنان عەوداڵ
-    </footer>
+    <footer>کۆکراوەی ئەدەبی عەدنان عەوداڵ</footer>
   </div>
+
   <script>
     const ADMIN_PASS = "1234";
 
@@ -302,45 +118,13 @@
         id: 1,
         title: "کەرکووک",
         cat: "هۆنراوە",
-        body: `کەرکووک دڵی کوردستانم
-خاکی زێڕی نیشتمانم
-شاری شکۆ و شەهیدانم
-بێشکەی مەرد و شاعیرانم
-بۆ تۆ ئەگرین چاوەکانم
-ئەی ژیلەمۆی بە رخۆدانم
-لە حەمرین بۆ تۆ دەروانم
-کەرکووک دڵی کوردستان
-بڵیسە و گڕی بابە گوڕگوڕ
-چقڵی چاوی دوژمنانم
-کەرکووک لانەی پێکەوەژیان
-کەرکووک قودسی کوردستانم
-خیانەت و هێزی دوژمنانم
-نارمێنی ئیرادەی کوردانم
-کەرکووک شاری سوارچاکانم
-عەوداڵی تۆن چاوەکانم
-کەرکووک دڵی کوردستانم
-زێدە جەرگی نیشتمانم
-کەرکووک ئەی دیاری یەزدانم
-تاقانەی دڵی حۆریانم
-
-(عەدنان عەوداڵ)`
+        body: "کەرکووک دڵی کوردستانم\nخاکی زێڕی نیشتمانم\nشاری شکۆ و شەهیدانم\nبێشکەی مەرد و شاعیرانم\nبۆ تۆ ئەگرین چاوەکانم\nئەی ژیلەمۆی بە رخۆدانم\nلە حەمرین بۆ تۆ دەروانم\nکەرکووک دڵی کوردستان\nبڵیسە و گڕی بابە گوڕگوڕ\nچقڵی چاوی دوژمنانم\nکەرکووک لانەی پێکەوەژیان\nکەرکووک قودسی کوردستانم\nخیانەت و هێزی دوژمنانم\nنارمێنی ئیرادەی کوردانم\nکەرکووک شاری سوارچاکانم\nعەوداڵی تۆن چاوەکانم\nکەرکووک دڵی کوردستانم\nزێدە جەرگی نیشتمانم\nکەرکووک ئەی دیاری یەزدانم\nتاقانەی دڵی حۆریانم\n\n(عەدنان عەوداڵ)"
       },
       {
         id: 2,
         title: "بۆ کوردستان",
         cat: "هۆنراوە",
-        body: `تا چاوی گەشی مێژوومان مابێ
-تا خوێن لە لاشەی پێنووسمان مابێ
-ئەبێ کوردستان هەر چوار یەک بێ
-هەولێری دێرین پایەتەختی ئەبێ
-سەدان هۆلاکۆ نوێکەری ئەبێ
-نە یار و دوژمن با چاویان کوێر بێ
-تەخت و دەستووریان شلۆڵە ڕزۆک بێ
-چاوی ناحەزیش غوبار و تەم بێ
-ئاسمانی کوردیش گەش و گەشتر بێ
-ئاڵای نیشتمان شەکاوەتر بێ
-
-(عەدنان عەوداڵ)`
+        body: "تا چاوی گەشی مێژوومان مابێ\nتا خوێن لە لاشەی پێنووسمان مابێ\nئەبێ کوردستان هەر چوار یەک بێ\nهەولێری دێرین پایەتەختی ئەبێ\nسەدان هۆلاکۆ نوێکەری ئەبێ\nنە یار و دوژمن با چاویان کوێر بێ\nتەخت و دەستووریان شلۆڵە ڕزۆک بێ\nچاوی ناحەزیش غوبار و تەم بێ\nئاسمانی کوردیش گەش و گەشتر بێ\nئاڵای نیشتمان شەکاوەتر بێ\n\n(عەدنان عەوداڵ)"
       },
       {
         id: 3,
@@ -356,7 +140,6 @@
       }
     ];
 
-    /* لێرە ناوی وێنەکان زیاد بکە کە لە ڕێپۆزیتۆریدا بارت کردوون (بە ناوی ئینگلیزی وەک photo1.jpg) */
     const galleryPhotos = [
       { src: "photo1.jpg", title: "وێنەی یەکەم" }
     ];
@@ -365,25 +148,28 @@
     let isAdminLoggedIn = false;
 
     function getItems() {
-      const saved = localStorage.getItem("adnan_items_v1");
-      if (!saved) {
-        localStorage.setItem("adnan_items_v1", JSON.stringify(defaultItems));
-        return [...defaultItems];
-      }
       try {
-        return JSON.parse(saved);
+        const saved = localStorage.getItem("adnan_items_v2");
+        if (!saved) {
+          localStorage.setItem("adnan_items_v2", JSON.stringify(defaultItems));
+          return defaultItems.slice();
+        }
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) && parsed.length ? parsed : defaultItems.slice();
       } catch (e) {
-        return [...defaultItems];
+        return defaultItems.slice();
       }
     }
 
     function saveItems(items) {
-      localStorage.setItem("adnan_items_v1", JSON.stringify(items));
+      localStorage.setItem("adnan_items_v2", JSON.stringify(items));
     }
 
     function setCategory(cat, btnEl) {
       currentCat = cat;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".filter-btn").forEach(function(b) {
+        b.classList.remove("active");
+      });
       if (btnEl) btnEl.classList.add("active");
       renderItems();
     }
@@ -393,61 +179,136 @@
       const items = getItems();
       const listEl = document.getElementById("itemsList");
 
-      const filtered = items.filter(item => {
+      const filtered = items.filter(function(item) {
         const matchCat = currentCat === "هەموو" || item.cat === currentCat;
         const matchText =
           !q ||
-          (item.title || "").toLowerCase().includes(q) ||
-          (item.body || "").toLowerCase().includes(q) ||
-          (item.cat || "").toLowerCase().includes(q);
+          (item.title || "").toLowerCase().indexOf(q) !== -1 ||
+          (item.body || "").toLowerCase().indexOf(q) !== -1 ||
+          (item.cat || "").toLowerCase().indexOf(q) !== -1;
         return matchCat && matchText;
       });
 
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">هیچ بابەتێک نەدۆزرایەوە.</div>`;
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">هیچ بابەتێک نەدۆزرایەوە.</div>';
         return;
       }
 
-      listEl.innerHTML = filtered.map(item => `
-        <div class="item-card">
-          <div class="item-title">${escapeHtml(item.title)}</div>
-          <span class="item-cat">${escapeHtml(item.cat)}</span>
-          <div class="item-body">${escapeHtml(item.body)}</div>
-        </div>
-      `).join("");
+      listEl.innerHTML = filtered.map(function(item) {
+        return (
+          '<div class="item-card">' +
+            '<div class="item-title">' + escapeHtml(item.title) + '</div>' +
+            '<span class="item-cat">' + escapeHtml(item.cat) + '</span>' +
+            '<div class="item-body">' + escapeHtml(item.body) + '</div>' +
+          '</div>'
+        );
+      }).join("");
     }
 
     function renderGallery() {
       const grid = document.getElementById("galleryGrid");
       if (!galleryPhotos.length) {
-        grid.innerHTML = `<p style="color:#64748b; font-size:14px;">هێشتا وێنە زیاد نەکراوە.</p>`;
+        grid.innerHTML = '<p style="color:#64748b; font-size:14px;">هێشتا وێنە زیاد نەکراوە.</p>';
         return;
       }
 
-      grid.innerHTML = galleryPhotos.map(p => `
-        <div class="gallery-card">
-          <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" onerror="this.style.display='none'; this.nextElementSibling.insertAdjacentHTML('afterend','<div style=\\'font-size:12px;color:#dc2626;\\'>وێنەی ${escapeHtml(p.src)} نەدۆزرایەوە — دڵنیابە بە هەمان ناو لە GitHub بار کراوە</div>')" />
-          <div style="font-weight:bold; font-size:14px; color:#14532d;">${escapeHtml(p.title)}</div>
-        </div>
-      `).join("");
+      grid.innerHTML = galleryPhotos.map(function(p) {
+        return (
+          '<div class="gallery-card">' +
+            '<img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(p.title) + '" onerror="this.style.display=\'none\'; this.insertAdjacentHTML(\'afterend\',\'<div style=\\\"font-size:12px;color:#dc2626;\\\">وێنەی ' + escapeHtml(p.src) + ' نەدۆزرایەوە</div>\')" />' +
+            '<div style="font-weight:bold; font-size:14px; color:#14532d;">' + escapeHtml(p.title) + '</div>' +
+          '</div>'
+        );
+      }).join("");
     }
 
     function submitSuggestion(e) {
       e.preventDefault();
-      const name = document.getElementById("sugName").value.trim() || "نەناسراو";
+      const name = (document.getElementById("sugName").value || "").trim() || "نەناسراو";
       const type = document.getElementById("sugType").value;
-      const text = document.getElementById("sugText").value.trim();
+      const text = (document.getElementById("sugText").value || "").trim();
       if (!text) return;
 
       const list = JSON.parse(localStorage.getItem("adnan_suggestions_v1") || "[]");
-      list.unshift({
-        id: Date.now(),
-        name,
-        type,
-        text,
-        date: new Date().toLocaleString("ku")
-      });
+      list.unshift({ id: Date.now(), name: name, type: type, text: text });
       localStorage.setItem("adnan_suggestions_v1", JSON.stringify(list));
 
       document.getElementById("suggestionForm").reset();
-      document.getElementById("sugStatus").textContent = "پێشنیارەکەت تۆمار کرا (تێبینی: ئەگەر دەتەوێت لە هەموو مۆبایلێک بگاتە لات، فۆر
+      document.getElementById("sugStatus").textContent = "پێشنیارەکەت تۆمار کرا.";
+      if (isAdminLoggedIn) renderSuggestions();
+    }
+
+    function toggleAdminPanel() {
+      document.getElementById("adminPanel").classList.toggle("hidden");
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById("adminPassInput").value;
+      const msg = document.getElementById("adminMsg");
+      if (pass === ADMIN_PASS) {
+        isAdminLoggedIn = true;
+        msg.textContent = "";
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminDashboard").classList.remove("hidden");
+        renderSuggestions();
+      } else {
+        msg.textContent = "پاسۆردەکە هەڵەیە.";
+      }
+    }
+
+    function addNewItem(e) {
+      e.preventDefault();
+      const title = (document.getElementById("newTitle").value || "").trim();
+      const cat = document.getElementById("newCat").value;
+      const body = (document.getElementById("newBody").value || "").trim();
+      if (!title || !body) return;
+
+      const items = getItems();
+      items.unshift({ id: Date.now(), title: title, cat: cat, body: body });
+      saveItems(items);
+      e.target.reset();
+      renderItems();
+      alert("بابەتەکە زیاد کرا.");
+    }
+
+    function renderSuggestions() {
+      const box = document.getElementById("suggestionsList");
+      const list = JSON.parse(localStorage.getItem("adnan_suggestions_v1") || "[]");
+      if (!list.length) {
+        box.innerHTML = '<p style="color:#64748b; font-size:13px;">هیچ پێشنیارێک لەم وێبگەڕەدا تۆمار نەکراوە.</p>';
+        return;
+      }
+
+      box.innerHTML = list.map(function(s) {
+        return (
+          '<div class="item-card" style="padding:12px;">' +
+            '<div style="font-size:13px; color:#475569; margin-bottom:4px;"><strong>' + escapeHtml(s.name) + '</strong> — <span>' + escapeHtml(s.type) + '</span></div>' +
+            '<div class="item-body" style="margin-bottom:8px;">' + escapeHtml(s.text) + '</div>' +
+            '<button type="button" class="btn btn-danger" onclick="deleteSuggestion(' + s.id + ')">سڕینەوە</button>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function deleteSuggestion(id) {
+      const list = JSON.parse(localStorage.getItem("adnan_suggestions_v1") || "[]").filter(function(s) {
+        return s.id !== id;
+      });
+      localStorage.setItem("adnan_suggestions_v1", JSON.stringify(list));
+      renderSuggestions();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    renderItems();
+    renderGallery();
+  </script>
+</body>
+</html>
