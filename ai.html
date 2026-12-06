@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7ata.adnan</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 16px 20px;
+      background: #111827;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-weight: bold;
+      font-size: 18px;
+      color: #38bdf8;
+      direction: ltr;
+    }
+    .back-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #chatBox {
+      flex: 1;
+      min-height: 320px;
+      max-height: 62vh;
+      overflow-y: auto;
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      padding: 10px 13px;
+      border-radius: 12px;
+      max-width: 85%;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .bot {
+      background: #1e293b;
+      color: #f1f5f9;
+      align-self: flex-start;
+    }
+    .user {
+      background: #0284c7;
+      color: #ffffff;
+      align-self: flex-end;
+    }
+    form {
+      display: flex;
+      gap: 8px;
+    }
+    input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #111827;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    button {
+      padding: 0 18px;
+      border-radius: 10px;
+      border: none;
+      background: #0284c7;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">7ata.adnan</div>
+    <a class="back-link" href="./">گەڕانەوە بۆ وێبسایت</a>
+  </header>
+
+  <main>
+    <div id="chatBox">
+      <div class="msg bot">سڵاو! من <b>7ata.adnan</b>ـم؛ پەڕە و یاریدەدەرێکی سەربەخۆم. پرسیارەکەت بنووسە.</div>
+    </div>
+
+    <form onsubmit="handleSend(event)">
+      <input id="userInput" type="text" placeholder="لێرە بنووسە..." required />
+      <button type="submit">ناردن</button>
+    </form>
+  </main>
+
+  <script>
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function addMsg(htmlText, isUser) {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.className = "msg " + (isUser ? "user" : "bot");
+      div.innerHTML = htmlText;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getReply(raw) {
+      const q = raw.trim().toLowerCase();
+      const ownerKeys = [
+        "خاوەن", "خاوەنی", "کێ دروستی", "کێ دروست کردووە", "کێ دروستی کرد",
+        "دروستکەر", "دروستکەری", "بۆ کێیت", "کێیت", "ناوت چییە", "تۆ کێی", "7ata"
+      ];
+
+      for (let i = 0; i < ownerKeys.length; i++) {
+        if (q.indexOf(ownerKeys[i]) !== -1) {
+          return "من <b>7ata.adnan</b>ـم؛ بە هاوبەشی نێوان <b>Gemini</b> و <b>عطاء</b> دروست کراوم. بیرۆکە و ڕێنیشاندان لە عطاءـەوەیە و داڕشتن و جێبەجێکردنە تەکنیکییەکەشی بە هاوبەشی Geminiـە.";
+        }
+      }
+
+      if (q.indexOf("سڵاو") !== -1 || q.indexOf("چۆنی") !== -1) {
+        return "سڵاو! من <b>7ata.adnan</b>ـم لە پەڕەی سەربەخۆی خۆمدا. چۆن یارمەتیت بدەم؟";
+      }
+
+      return "ئێستا لە یەکەم قۆناغی دروستکردندام. دەتوانیت بپرسیت: «خاوەنی ئەم AI کێیە؟»";
+    }
+
+    function handleSend(e) {
+      e.preventDefault();
+      const inp = document.getElementById("userInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      addMsg(escapeHtml(val), true);
+      inp.value = "";
+      const ans = getReply(val);
+      setTimeout(function() {
+        addMsg(ans, false);
+      }, 180);
+    }
+  </script>
+</body>
+</html>
