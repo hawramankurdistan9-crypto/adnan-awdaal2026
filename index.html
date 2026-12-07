@@ -76,26 +76,6 @@ header.site-header p, footer {
 .item-body {
   color: #f0e7d3 !important;
 }
-
-  </style>
-  /* WELCOME SCREEN */
-#welcomeScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: #080808;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 25px;
-  color: #d4af37;
-}
-</head>
-<body>
-  
-/* WELCOME SCREEN */
 #welcomeScreen {
   position: fixed;
   inset: 0;
@@ -139,10 +119,24 @@ header.site-header p, footer {
   font-weight: bold;
 }
 
+  </style>
+  
+<div id="welcomeScreen">
+  <h1>بەخێر بێیت</h1>
+  </p>کۆکراوەی هۆنراوە، وتە و یادگارییە ئەدەبییەکان</p>
+  <button type="button" id="enterAppBtn">دەست پێ بکە</button>
+</div>
+
+<script>
+  document.getElementById("enterAppBtn").addEventListener("click", function () {
+    document.getElementById("welcomeScreen").style.display = "none";
+  });
+</script>
+
   <div class="container">
     <header class="site-header">
       <h1>عەدنان عەوداڵ</h1>
-      <p>کۆکراوەی هۆنراوە، وتە و یادگارییە ئەدەبییەکان</p>
+      </p>کۆکراوەی هۆنراوە، وتە و یادگارییە ئەدەبییەکان</p>
     </header>
 
     <div class="card">
