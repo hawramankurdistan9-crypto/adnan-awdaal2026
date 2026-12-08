@@ -156,6 +156,7 @@ header.site-header p, footer {
       <p style="font-size: 13px; color: #64748b; margin-bottom: 10px;">وێنەکان بە ناوی ئینگلیزی و بێ بۆشایی لە GitHub بار بکرێن تا بۆ هەمووان دەربکەون.</p>
       <div id="galleryGrid" class="gallery-grid"></div>
     </div>
+<div class="slideshow-container"></div>
 
     <div class="card">
       <h2 style="font-size: 19px; color: #14532d; margin-bottom: 10px;">ناردنی پێشنیار</h2>
@@ -198,6 +199,12 @@ header.site-header p, footer {
             <textarea id="newBody" class="textarea-field" rows="4" placeholder="دەقەکە لێرە بنووسە..." required></textarea>
             <button type="submit" class="btn btn-primary">زیادکردن بۆ لیست</button>
           </form>
+<div class="admin-image-box" style="margin-top: 16px; padding: 14px; border: 1px dashed #d4af37; border-radius: 12px;">
+  <h3 style="color: #d4af37; margin-bottom: 8px; font-size: 15px;">زیادکردنی وێنە بۆ سلایدشۆ</h3>
+  <input type="file" id="adminImageInput" accept="image/*" multiple style="margin-bottom: 10px; display: block;">
+  <button type="button" onclick="addAdminImages()" class="btn">زیادکردنی وێنەکان</button>
+  <button type="button" onclick="clearAdminImages()" class="btn" style="background: #8b0000; color: #fff; margin-right: 6px;">سڕینەوەی هەموو وێنەکان</button>
+</div>
 
           <hr style="margin: 18px 0; border: none; border-top: 1px solid #e2e8e4;" />
           <h3 style="font-size: 16px; color: #14532d; margin-bottom: 8px;">پێشنیارە تۆمارکراوەکانی ئەم وێبگەڕە</h3>
@@ -357,6 +364,85 @@ header.site-header p, footer {
         msg.textContent = "پاسۆردەکە هەڵەیە.";
       }
     }
+let slideIndex = 1;
+let savedImages = JSON.parse(localStorage.getItem("slideshowImages")) || [];
+
+function renderSlides() {
+  const container = document.querySelector(".slideshow-container");
+  if (!container) return;
+
+  if (!savedImages.length) {
+    container.innerHTML = "";
+    return;
+  }
+
+  let slidesHTML = "";
+  savedImages.forEach((src) => {
+    slidesHTML += `
+      <div class="mySlides fade">
+        <img src="${src}" alt="وێنە">
+      </div>
+    `;
+  });
+
+  slidesHTML += `
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  `;
+
+  container.innerHTML = slidesHTML;
+  showSlides(slideIndex);
+}
+
+function addAdminImages() {
+  const input = document.getElementById("adminImageInput");
+  const files = input.files;
+  if (!files || files.length === 0) {
+    alert("تکایە سەرەتا وێنەیەک هەڵبژێرە!");
+    return;
+  }
+
+  Array.from(files).forEach((file) => {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      savedImages.push(e.target.result);
+      localStorage.setItem("slideshowImages", JSON.stringify(savedImages));
+      renderSlides();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  input.value = "";
+  alert("وێنەکان بە سەرکەوتوویی زیاد کران!");
+}
+
+function clearAdminImages() {
+  if (confirm("دڵنیایت لە سڕینەوەی هەموو وێنەکان؟")) {
+    savedImages = [];
+    localStorage.removeItem("slideshowImages");
+    renderSlides();
+  }
+}
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function showSlides(n) {
+  let slides = document.getElementsByClassName("mySlides");
+  if (slides.length === 0) return;
+  if (n > slides.length) { slideIndex = 1; }
+  if (n < 1) { slideIndex = slides.length; }
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slides[slideIndex - 1].style.display = "block";
+}
+
+renderSlides();
+setInterval(function () {
+  plusSlides(1);
+}, 4000);
 
     function addNewItem(e) {
       e.preventDefault();
