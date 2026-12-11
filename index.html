@@ -610,14 +610,17 @@ function toggleFavFilter() {
 
 function shareItemById(id) {
   const item = getItems().find((x) => x.id === id);
-  if (!item) return;
-  const text = (item.title || "") + "\n\n" + (item.body || "");
+  if (!item) return
+    const text = (item.title || "") + "\n\n" + (item.body || "");
   if (navigator.share) {
     navigator.share({ title: item.title || "عەدنان عەوداڵ", text }).catch(() => {});
   } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(() => alert("دەق کۆپی کرا!"));
+    navigator.clipboard.writeText(text).then(() => {
+      alert("دەقەکە کۆپی کرا.");
+    }).catch(() => {});
   }
 }
+
 
 const _origRenderItems = renderItems;
 renderItems = function () {
@@ -649,7 +652,19 @@ renderItems = function () {
   }
   applySavedFontSize();
 };
-```[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)
+function speakItemById(id) {
+  const item = getItems().find((x) => x.id === id);
+  if (!item) return;
+  if (!("speechSynthesis" in window)) {
+    alert("وێبگەڕەکەت پشتگیری خوێندنەوەی دەنگی ناکات.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance((item.title || "") + ". " + (item.body || ""));
+  utter.lang = "ckb";
+  utter.rate = 0.95;
+  window.speechSynthesis.speak(utter);
+}
 
     renderItems();
     renderGallery();
