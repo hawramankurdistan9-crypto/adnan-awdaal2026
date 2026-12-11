@@ -653,32 +653,6 @@ renderItems = function () {
   }
   applySavedFontSize();
 };
-function speakItemById(id) {
-  const item = getItems().find((x) => x.id === id);
-  if (!item) return;
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const textToSpeak = ((item.title || "") + ". " + (item.body || "")).trim();
-  if (!textToSpeak) return;
-
-  const utter = new SpeechSynthesisUtterance(textToSpeak);
-  const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-  const ckbVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ckb"));
-  const arVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ar"));
-
-  if (ckbVoice) {
-    utter.voice = ckbVoice;
-    utter.lang = ckbVoice.lang;
-  } else if (arVoice) {
-    utter.voice = arVoice;
-    utter.lang = arVoice.lang;
-  } else {
-    utter.lang = "ckb";
-  }
-
-  utter.rate = 0.95;
-  window.speechSynthesis.speak(utter);
-}
 
 
     renderItems();
@@ -686,5 +660,4 @@ function speakItemById(id) {
 
   </script>
 </body>
-<a href="ai.html" style="position:fixed; bottom:16px; left:16px; z-index:999; background:#0f172a; color:#38bdf8; border:1px solid #1e293b; padding:10px 16px; border-radius:999px; text-decoration:none; font-weight:bold; font-size:13px; direction:ltr;">7ata.adnan</a>
 
