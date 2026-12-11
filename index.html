@@ -683,31 +683,6 @@ function speakItemById(id) {
 
     renderItems();
     renderGallery();
-    (function attachSpeakButtons() {
-  function addBtns() {
-    const items = getItems();
-    document.querySelectorAll(".item-card .item-actions").forEach((actionsEl, idx) => {
-      if (actionsEl.querySelector(".speak-auto-btn")) return;
-      const item = items[idx];
-      if (!item) return;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "action-mini-btn speak-auto-btn";
-      btn.textContent = "\uD83D\uDD0A";
-    
-      btn.onclick = () => speakItemById(item.id);
-      actionsEl.appendChild(btn);
-    });
-  }
-  const origRender = window.renderItems;
-  if (typeof origRender === "function") {
-    window.renderItems = function () {
-      origRender.apply(this, arguments);
-      addBtns();
-    };
-  }
-  addBtns();
-})();
 
   </script>
 </body>
