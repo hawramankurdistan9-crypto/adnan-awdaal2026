@@ -693,7 +693,8 @@ function speakItemById(id) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "action-mini-btn speak-auto-btn";
-      btn.textContent = "🔊خوێندنەوە";
+      btn.textContent = "\uD83D\uDD0A";
+    
       btn.onclick = () => speakItemById(item.id);
       actionsEl.appendChild(btn);
     });
