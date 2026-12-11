@@ -616,7 +616,7 @@ function shareItemById(id) {
     navigator.share({ title: item.title || "عەدنان عەوداڵ", text }).catch(() => {});
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => {
-      alert("دەقەکە کۆپی کرا.");
+      alert("Copied!");
     }).catch(() => {});
   }
 }
