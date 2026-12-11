@@ -195,6 +195,7 @@ header.site-header p, footer {
       <h1>عەدنان عەوداڵ</h1>
       </p>کۆکراوەی هۆنراوە، وتە و یادگارییە ئەدەبییەکان</p>
     </header>
+<div class="font-controls"><button type="button" class="action-mini-btn" onclick="changeFontSize(-1)">A- بچووک</button><button type="button" class="action-mini-btn" onclick="changeFontSize(1)">A+ گەورە</button><button type="button" class="action-mini-btn" onclick="changeFontSize(0)">فۆنتی ئاسایی</button></div>
 
     <div class="card">
       <input type="text" id="searchInput" class="search-box" placeholder="گەڕان بەدوای هۆنراوە، وتە یان وشەیەکدا..." oninput="renderItems()" />
@@ -366,6 +367,8 @@ header.site-header p, footer {
             '<div class="item-title">' + escapeHtml(item.title) + '</div>' +
             '<span class="item-cat">' + escapeHtml(item.cat) + '</span>' +
             '<div class="item-body">' + escapeHtml(item.body) + '</div>' +
+          '<div class="item-actions"><button type="button" class="action-mini-btn ' + (isFavorite(item.id) ? 'active' : '') + '" onclick="toggleFavorite(' + item.id + ')">' + (isFavorite(item.id) ? '❤️ دڵخوازە' : '🤍 دڵخواز') + '</button><button type="button" class="action-mini-btn" onclick="shareItemById(' + item.id + ')">📤 هاوبەش</button></div>' +
+
           '</div>'
         );
       }).join("");
@@ -551,6 +554,104 @@ setInterval(function () {
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
+let onlyFavorites = false;
+let currentFontPx = Number(localStorage.getItem("adnan_font_px") || 15);
+
+function applySavedFontSize() {
+  document.querySelectorAll(".item-body").forEach((el) => {
+    el.style.fontSize = currentFontPx + "px";
+  });
+}
+
+function changeFontSize(step) {
+  if (step === 0) {
+    currentFontPx = 15;
+  } else {
+    currentFontPx = Math.min(24, Math.max(12, currentFontPx + step));
+  }
+  localStorage.setItem("adnan_font_px", String(currentFontPx));
+  applySavedFontSize();
+}
+
+function getFavorites() {
+  try {
+    return JSON.parse(localStorage.getItem("adnan_favorites") || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+function isFavorite(id) {
+  return getFavorites().includes(id);
+}
+
+function toggleFavorite(id) {
+  const favs = getFavorites();
+  const idx = favs.indexOf(id);
+  if (idx === -1) {
+    favs.push(id);
+  } else {
+    favs.splice(idx, 1);
+  }
+  localStorage.setItem("adnan_favorites", JSON.stringify(favs));
+  renderItems();
+  applySavedFontSize();
+}
+
+function toggleFavFilter() {
+  onlyFavorites = !onlyFavorites;
+  const btn = document.getElementById("favFilterBtn");
+  if (btn) {
+    btn.classList.toggle("active", onlyFavorites);
+  }
+  renderItems();
+  applySavedFontSize();
+}
+
+function shareItemById(id) {
+  const item = getItems().find((x) => x.id === id);
+  if (!item) return;
+  const text = (item.title || "") + "\n\n" + (item.body || "");
+  if (navigator.share) {
+    navigator.share({ title: item.title || "عەدنان عەوداڵ", text }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => alert("دەق کۆپی کرا!"));
+  }
+}
+
+const _origRenderItems = renderItems;
+renderItems = function () {
+  _origRenderItems();
+  if (onlyFavorites) {
+    const favs = getFavorites();
+    const listEl = document.getElementById("itemsList");
+    if (listEl) {
+      const all = getItems().filter((item) => favs.includes(item.id));
+      if (!all.length) {
+        listEl.innerHTML = '<div class="card"><p>هیچ بابەتێک لە دڵخوازەکاندا نییە.</p></div>';
+      } else {
+        listEl.innerHTML = all
+          .map(
+            (item) =>
+              '<div class="item-card">' +
+              '<div class="item-title">' + escapeHtml(item.title || "") + "</div>" +
+              '<span class="item-cat">' + escapeHtml(item.cat || "") + "</span>" +
+              '<div class="item-body">' + escapeHtml(item.body || "") + "</div>" +
+              '<div class="item-actions">' +
+              '<button type="button" class="action-mini-btn active" onclick="toggleFavorite(' + item.id + ')">❤️ دڵخوازە</button>' +
+              '<button type="button" class="action-mini-btn" onclick="shareItemById(' + item.id + ')">📤 هاوبەش</button>' +
+              "</div>" +
+              "</div>"
+          )
+          .join("");
+      }
+    }
+  }
+  applySavedFontSize();
+};
+```[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)
+
+هەر کە ئەمەی دێڕی ٥٥٤ت دانا، پەڕەکە ڕیفرێش بکە و پێم بڵێ هیچ هەڵەیەک (Error) دەردەکەوێت یان نا.
 
     renderItems();
     renderGallery();
